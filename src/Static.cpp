@@ -19,7 +19,6 @@ bool check(const Grafcet::StateMachine& graph) {
         stack.pop_back();
         if (!visited.contains(currentNode)) {
             visited[currentNode] = true;
-            const auto* casted = dynamic_cast<const Grafcet::ActionNode*>(currentNode);
             if (currentNode->isTransition) {
                 //vérifie que la transition existe
                 if (!dynamic_cast<const Grafcet::Transition*>(currentNode)->condition()) { return false; }
