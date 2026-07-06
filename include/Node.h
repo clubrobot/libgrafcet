@@ -8,9 +8,18 @@
  */
 #ifndef TEAM2026_NODE_H
 #define TEAM2026_NODE_H
+#if !GRAFCET_DYNAMIC_FAMILY
+#ifndef GRAFCET_FAMILY_SIZE
+#define GRAFCET_FAMILY_SIZE 10
+#endif
+#endif
 
+#if GRAFCET_DYNAMIC_FAMILY
 #include <vector>
-#include <memory_resource>
+#else
+#include <array>
+#include <stdexcept>
+#endif
 #include <string>
 
 namespace Grafcet {
@@ -24,12 +33,13 @@ namespace Grafcet {
      */
     class Node {
     public:
+        Node() = default;
         /**
          *
-         * @param parent Une liste de parents pour le noeud
-         * @param child Une liste d'enfants pour le noeud
+         * @param parents Une liste de parents pour le noeud
+         * @param children Une liste d'enfants pour le noeud
          */
-        explicit Node(const std::pmr::vector<Node*> &parent = {}, const std::pmr::vector<Node*> &child = {}) : parent(parent), children(child) {}
+        explicit Node(const auto &parents, const auto &children = {}) : parent(parents), children(children) {}
         virtual ~Node() = default;
         /// @brief vérifie si le noeud est activé
         virtual bool enabled() = 0;
@@ -41,17 +51,28 @@ namespace Grafcet {
          * @param child
          */
         constexpr void addChild(Node *child) {
+#if GRAFCET_DYNAMIC_FAMILY
             this->children.push_back(child);
             child->parent.push_back(this);
+#else
+            if (const auto childrenSize = children.size(); childrenSize >= children.max_size()) {
+                throw std::out_of_range("Node::addChild");
+            }
+            if (const auto parentSize = parent.size(); parentSize >= parent.max_size()) {
+                throw std::out_of_range("Node::addChild");
+            }
+            this->children[this->children.size()] = child;
+            child->parent[child->parent.size()] = this;
+#endif
         }
 
         /**
          * @brief retourne la liste des enfants
          * @return la liste des enfants
          */
-        [[nodiscard]] std::pmr::vector<Node*> getChildren() const { return children; }
+        [[nodiscard]] auto getChildren() const { return children; }
 
-        std::pmr::string name = "Node";
+        std::string name = "Node";
         /// true si le noeud est une transition, false sinon
         bool isTransition = false;
         /// true si le noeud est synchronisant
@@ -59,10 +80,17 @@ namespace Grafcet {
         /// true si le noeud est actif
         bool active = false;
     protected:
-        /// Liste des noeuds parents
-        std::pmr::vector<Node*> parent = {};
-        /// Liste des noeuds enfants
-        std::pmr::vector<Node*> children = {};
+#if GRAFCET_DYNAMIC_FAMILY
+        /// Liste des nœuds parents
+        std::vector<Node*> parent;
+        /// Liste des nœuds enfants
+        std::vector<Node*> children;
+#else
+        /// Liste des nœuds parents
+        std::array<Node*, GRAFCET_FAMILY_SIZE> parent = {};
+        /// Liste des nœuds enfants
+        std::array<Node*, GRAFCET_FAMILY_SIZE> children = {};
+#endif
 
         friend StateMachine;
     };

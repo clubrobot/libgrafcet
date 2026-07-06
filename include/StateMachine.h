@@ -39,7 +39,7 @@ namespace Grafcet {
          * @brief Retourne le noeud de départ du grafcet
          * @return Le noeud de départ
          */
-        Node *getStartingNode() const {return startingNode;}
+        [[nodiscard]] Node *getStartingNode() const {return startingNode;}
 
         /**
          * @brief Parcours le grafcet en executant les actions
@@ -51,7 +51,7 @@ namespace Grafcet {
     protected:
         /// Le noeud de départ
         Node* startingNode = nullptr;
-        std::deque<Node*> activeNodes = {};
+        std::deque<Node*> activeNodes;
     };
 }
 #endif //TEAM2026_STATEMACHINE_H

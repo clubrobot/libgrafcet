@@ -25,7 +25,7 @@ namespace Grafcet {
      */
     class Transition : public Node {
     public:
-        Transition() {
+        Transition(){
             isTransition = true;
         }
 
@@ -42,13 +42,11 @@ namespace Grafcet {
          */
         bool enabled() override {
             bool parentReady = synchronize;
-            for (int i = 0; i < parent.size(); ++i) {
-                Node* node = parent[i];
-                if (synchronize) parentReady &= node->enabled();
-                else parentReady |= node->enabled();
+            for (auto *node : parent) {
+                if (synchronize) { parentReady &= node->enabled();
+                } else { parentReady |= node->enabled(); }
             }
-            if (condition == nullptr) return false;
-            volatile const auto t = condition();
+            if (condition == nullptr) { return false;}
             return condition() && parentReady;
         }
         /// std::function pointant vers la fonction à évaluer pour vérifier la condition de la transition

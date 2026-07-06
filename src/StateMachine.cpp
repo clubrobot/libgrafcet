@@ -18,9 +18,9 @@ namespace Grafcet {
       bool transition = currentNode->synchronize;
       if (!currentNode->isTransition) {
         currentNode->action();
-        if (currentNode->children.empty())
-          continue;
-        for (const auto child : currentNode->children) {
+        if (currentNode->children.empty()) {
+          continue;}
+        for (auto *const child : currentNode->children) {
           if (currentNode->synchronize) {
             transition &= child->enabled();
           } else {
@@ -37,13 +37,13 @@ namespace Grafcet {
         if (!currentNode->children.empty() &&
             currentNode->children.front() != nullptr &&
             currentNode->children.front()->synchronize) {
-          for (const auto n : currentNode->children.front()->parent) { //FIXME: Currently can't have multiple transition child if one is synchronized
+          for (auto *const n : currentNode->children.front()->parent) { //FIXME: Currently can't have multiple transition child if one is synchronized
             n->active = false;
             // then we need to remove it from the queue if it there
             std::erase(activeNodes, n);
           }
             }
-        for (const auto child : currentNode->children) {
+        for (auto *const child : currentNode->children) {
           if (!child->isTransition) {
             activeNodes.push_back(child);
           }

@@ -7,8 +7,8 @@
 #include <ostream>
 
 bool check(const Grafcet::StateMachine& graph) {
-    std::pmr::map<const Grafcet::Node*, bool> visited;
-    std::pmr::vector<const Grafcet::Node*> stack;
+    std::map<const Grafcet::Node*, bool> visited;
+    std::vector<const Grafcet::Node*> stack;
     const Grafcet::Node* startingNode = graph.getStartingNode();
     if (startingNode == nullptr) {
         return false;
@@ -41,8 +41,8 @@ bool check(const Grafcet::StateMachine& graph) {
 
 void exportToDot(std::ostream &out, const Grafcet::StateMachine &graph) {
     out << "digraph {" << '\n';
-    std::pmr::map<const Grafcet::Node*, bool> visited;
-    std::pmr::vector<const Grafcet::Node*> stack;
+    std::map<const Grafcet::Node*, bool> visited;
+    std::vector<const Grafcet::Node*> stack;
     const Grafcet::Node* startingNode = graph.getStartingNode();
     unsigned int i = 0;
     if (startingNode == nullptr) { goto exit; }
@@ -52,7 +52,7 @@ void exportToDot(std::ostream &out, const Grafcet::StateMachine &graph) {
         stack.pop_back();
         if (!visited.contains(currentNode)) {
             visited[currentNode] = true;
-            std::pmr::string name = currentNode->name;
+            std::string name = currentNode->name;
             if (name == "Node") {
                 name = (currentNode->isTransition ? "transition_" : "action_") + std::to_string(i);
             }
@@ -69,7 +69,7 @@ void exportToDot(std::ostream &out, const Grafcet::StateMachine &graph) {
             for (auto* child : currentNode->getChildren()) {
                 i++;
                 stack.push_back(child);
-                std::pmr::string childName = child->name;
+                std::string childName = child->name;
                 if (childName == "Node") {
                     childName = (child->isTransition ? "transition_" : "action_") + std::to_string(i);
                     child->name = childName;
