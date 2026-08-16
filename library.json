@@ -21,6 +21,7 @@
   "build": {
     "srcDir": "src",
     "includeDir": "include",
+    "srcFilter": "-<src/Static>",
     "flags": [
       "-std=gnu++23"
     ]
