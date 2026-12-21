@@ -6,6 +6,7 @@ set(GRAFCET_MAX_NODE_CHILDREN 10 CACHE STRING "Max children per node")
 set(GRAFCET_MAX_QUEUE_SIZE 10 CACHE STRING "Max queue size")
 add_library(grafcet STATIC src/StateMachine.cpp src/Static.cpp)
 target_include_directories(grafcet PUBLIC include)
+target_compile_options(grafcet PUBLIC --std=c++20 -Wall -Wextra -Wpedantic)
 
 if(GRAFCET_TEST)
     add_executable(grafcet_test test/test.cpp
