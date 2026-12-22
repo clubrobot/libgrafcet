@@ -37,12 +37,12 @@ namespace Grafcet {
          */
         void action() override {
             if (!active) {
-                actionFunction();
+                actionFunction(this->context);
                 active = true;
             }
         }
         /// std::function pointant vers l'action à réaliser
-        std::function<void()> actionFunction = nullptr;
+        std::function<void(void* context)> actionFunction = nullptr;
     };
 }
 #endif //TEAM2026_ACTIONNODE_H

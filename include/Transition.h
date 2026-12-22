@@ -47,10 +47,10 @@ namespace Grafcet {
                 } else { parentReady |= node->enabled(); }
             }
             if (condition == nullptr) { return false;}
-            return condition() && parentReady;
+            return condition(this->context) && parentReady;
         }
         /// std::function pointant vers la fonction à évaluer pour vérifier la condition de la transition
-        std::function<bool()> condition = {};
+        std::function<bool(void * context)> condition;
     };
 }
 #endif //TEAM2026_TRANSITION_H

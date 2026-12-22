@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.2)
+cmake_minimum_required(VERSION 3.28)
 project(grafcet)
 
 set(GRAFCET_MAX_NODE_PARENTS 10 CACHE STRING "Max parents per node")

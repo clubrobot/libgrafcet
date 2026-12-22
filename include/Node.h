@@ -79,6 +79,8 @@ namespace Grafcet {
         bool synchronize = false;
         /// true si le noeud est actif
         bool active = false;
+        /// pointeur vers un contexte qui peut être utilisé pour accéder à des éléments externes
+        void* context = nullptr;
     protected:
 #if GRAFCET_DYNAMIC_FAMILY
         /// Liste des nœuds parents
